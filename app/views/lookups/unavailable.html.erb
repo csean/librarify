@@ -1,0 +1,8 @@
+<% content_for :title, "Lookup unavailable" %>
+<h1 class="text-2xl font-bold tracking-tight"><%= @source_name %> isn’t answering</h1>
+<p class="mt-2 max-w-prose">
+  Try again in a minute, or
+  <%= link_to "add it by hand", new_item_path(barcode: @barcode.ean, media_type: @barcode.book? ? "book" : "music"), class: "link" %>
+  now.
+</p>
+<div class="mt-8"><%= render "shared/barcode_form", value: @barcode.ean %></div>

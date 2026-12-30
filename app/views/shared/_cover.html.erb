@@ -1,0 +1,9 @@
+<%# locals: (edition:) %>
+<div data-controller="cover"
+     class="relative w-full overflow-hidden rounded-xs shadow-md <%= edition.media_type == "music" ? "aspect-square bg-sleeve" : "aspect-2/3 bg-cloth" %>">
+  <p aria-hidden="true" class="line-clamp-5 p-3 text-sm leading-snug font-semibold text-white"><%= edition.title %></p>
+  <% if edition.cover_url.present? %>
+    <%= image_tag edition.cover_url, alt: "", loading: "lazy", class: "absolute inset-0 size-full object-cover",
+          data: { cover_target: "image", action: "error->cover#hide" } %>
+  <% end %>
+</div>

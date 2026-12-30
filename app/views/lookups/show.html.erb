@@ -1,0 +1,45 @@
+<% content_for :title, "Lookup" %>
+<% editions = @matcher.ranked %>
+<% add_by_hand = link_to("add it by hand", new_item_path(barcode: @barcode.ean, media_type: @barcode.book? ? "book" : "music"), class: "link") %>
+
+<% if @owned.any? %>
+  <div role="status" class="mb-8 max-w-2xl rounded-md bg-cloth px-5 py-4 text-white">
+    <p class="text-lg font-bold">You already own this</p>
+    <p><%= @owned.first.title %>, added <%= time_ago_in_words(@owned.first.created_at) %> ago</p>
+  </div>
+<% end %>
+
+<% if editions.any? %>
+  <h1 class="text-2xl font-bold tracking-tight">
+    <%= editions.one? ? "Is this it?" : "Which one do you have?" %>
+  </h1>
+  <p class="mt-1 text-muted">
+    <%= @source_name %> lists <%= pluralize(editions.size, "edition") %> for <span class="tabular-nums"><%= @barcode %></span>.
+  </p>
+
+  <ul class="mt-6 max-w-2xl divide-y divide-rule border-y border-rule">
+    <% editions.each_with_index do |edition, index| %>
+      <li class="flex gap-4 py-5">
+        <div class="w-20 shrink-0 self-start sm:w-24"><%= render "shared/cover", edition: edition %></div>
+        <div class="min-w-0 flex-1">
+          <% if index.zero? && @matcher.confident? %><p class="text-sm font-semibold text-cloth">Best match</p><% end %>
+          <h2 class="text-lg leading-snug font-semibold text-pretty"><%= edition.title %></h2>
+          <% if edition.creator.present? %><p><%= edition.creator %></p><% end %>
+          <p class="mt-0.5 text-sm text-muted"><%= edition.details %></p>
+          <%= form_with url: items_path, scope: :item, class: "mt-3" do |form| %>
+            <% edition.to_h.compact.each do |name, value| %><%= form.hidden_field name, value: value, id: nil %><% end %>
+            <%= form.button "Add to shelf", name: nil, class: "button", "aria-label": "Add to shelf: #{[ edition.title, edition.details ].compact_blank.join(", ")}" %>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+  <p class="mt-6">None of these? You can <%= add_by_hand %>.</p>
+<% else %>
+  <h1 class="text-2xl font-bold tracking-tight">No match found</h1>
+  <p class="mt-2 max-w-prose">
+    <%= @source_name %> doesn’t list <span class="tabular-nums"><%= @barcode %></span>. You can <%= add_by_hand %>.
+  </p>
+<% end %>
+
+<div class="mt-12"><%= render "shared/barcode_form" %></div>

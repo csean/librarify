@@ -1,0 +1,15 @@
+<%= render "shared/barcode_form" %>
+
+<h1 class="mt-12 text-2xl font-bold tracking-tight">Your shelf</h1>
+
+<% if @items.any? %>
+  <p class="mt-1 text-muted"><%= shelf_summary(@items) %></p>
+  <ul class="mt-6 grid grid-cols-2 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+    <%= render @items %>
+  </ul>
+<% else %>
+  <p class="mt-2 max-w-prose text-muted">
+    Nothing here yet. Look up something within reach, or
+    <%= link_to "add an item by hand", new_item_path, class: "link" %>.
+  </p>
+<% end %>

@@ -1,0 +1,7 @@
+dune:
+  media_type: book
+  title: Dune
+  creator: Frank Herbert
+  barcode: "9780441172719"
+  format: Paperback
+  released: "1987"

@@ -1,0 +1,18 @@
+{
+  "count": 1,
+  "releases": [
+    {
+      "id": "11111111-2222-3333-4444-555555555555",
+      "title": "Example Record",
+      "artist-credit": [
+        { "name": "First Artist", "joinphrase": " & " },
+        { "name": "Second Artist" }
+      ],
+      "date": "2001-03-12",
+      "country": "GB",
+      "barcode": "724384960650",
+      "label-info": [ { "catalog-number": "EX 1", "label": { "name": "Example Label" } } ],
+      "media": [ { "format": "CD" }, { "format": "CD" }, { "format": "DVD" } ]
+    }
+  ]
+}

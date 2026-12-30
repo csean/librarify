@@ -1,0 +1,42 @@
+<% content_for :title, "Add by hand" %>
+<h1 class="text-2xl font-bold tracking-tight">Add by hand</h1>
+
+<%= form_with model: @item, class: "mt-6 grid max-w-xl gap-5" do |form| %>
+  <% if @item.errors.any? %>
+    <ul role="alert" class="rounded-md bg-warn/10 px-4 py-3 text-warn">
+      <% @item.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  <% end %>
+
+  <fieldset>
+    <legend class="mb-1.5 font-semibold">Type</legend>
+    <div class="flex gap-6">
+      <% Item::MEDIA_TYPES.each do |type| %>
+        <label class="flex min-h-11 cursor-pointer items-center gap-2">
+          <%= form.radio_button :media_type, type, class: "size-5 accent-cloth" %> <%= type.capitalize %>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <% {
+       title: "Title",
+       creator: "Author or artist",
+       format: "Format, such as Paperback or CD",
+       publisher: "Publisher or label",
+       released: "Year",
+       barcode: "Barcode or ISBN"
+     }.each do |attribute, label| %>
+    <div>
+      <%= form.label attribute, class: "mb-1.5 block font-semibold" do %>
+        <%= label %><% unless attribute == :title %> <span class="font-normal text-muted">(optional)</span><% end %>
+      <% end %>
+      <%= form.text_field attribute, required: attribute == :title, autocomplete: "off", class: "field" %>
+    </div>
+  <% end %>
+
+  <div class="flex items-center gap-5">
+    <%= form.submit "Add to shelf", class: "button" %>
+    <%= link_to "Cancel", root_path, class: "link" %>
+  </div>
+<% end %>

@@ -1,0 +1,14 @@
+<%# locals: (value: nil, error: nil) %>
+<%= form_with url: lookup_path, method: :get, class: "max-w-xl" do |form| %>
+  <%= form.label :barcode, "Barcode or ISBN", class: "mb-1.5 block font-semibold" %>
+  <div class="flex gap-2">
+    <%= form.text_field :barcode, value: value, required: true, autocomplete: "off", autofocus: error.present?,
+          class: "field text-lg tabular-nums", "aria-describedby": "barcode-hint", "aria-invalid": error.present? || nil %>
+    <%= form.button "Look up", name: nil, class: "button shrink-0", data: { turbo_submits_with: "Looking…" } %>
+  </div>
+  <% if error %>
+    <p id="barcode-hint" role="alert" class="mt-2 text-warn"><%= error %></p>
+  <% else %>
+    <p id="barcode-hint" class="mt-2 text-sm text-muted">The number under the barcode on a book, CD or record.</p>
+  <% end %>
+<% end %>

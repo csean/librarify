@@ -1,0 +1,40 @@
+{
+  "ISBN:9780141439518": {
+    "key": "/books/OL37076991M",
+    "title": "Pride and Prejudice",
+    "authors": [
+      {
+        "url": "http://openlibrary.org/authors/OL21594A/Jane_Austen",
+        "name": "Jane Austen"
+      }
+    ],
+    "publishers": [
+      {
+        "name": "Penguin Books"
+      }
+    ],
+    "publish_date": "2003",
+    "identifiers": {
+      "goodreads": [
+        "60481026"
+      ],
+      "isbn_10": [
+        "0141439513"
+      ],
+      "isbn_13": [
+        "9780141439518"
+      ],
+      "oclc": [
+        "703617314"
+      ],
+      "openlibrary": [
+        "OL37076991M"
+      ]
+    },
+    "cover": {
+      "small": "https://covers.openlibrary.org/b/id/12645114-S.jpg",
+      "medium": "https://covers.openlibrary.org/b/id/12645114-M.jpg",
+      "large": "https://covers.openlibrary.org/b/id/12645114-L.jpg"
+    }
+  }
+}

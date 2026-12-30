@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= [ content_for(:title), "Librarify" ].compact_blank.join(" · ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="application-name" content="Librarify">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-dvh bg-paper text-ink antialiased">
+    <header class="mx-auto max-w-5xl px-5 pt-6">
+      <%= link_to "Librarify", root_path, class: "text-xl font-bold tracking-tight" %>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-5 pt-6 pb-16">
+      <% if notice %>
+        <p role="status" class="mb-6 rounded-md bg-cloth/10 px-4 py-3 text-cloth-dark"><%= notice %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

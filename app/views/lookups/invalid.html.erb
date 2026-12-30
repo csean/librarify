@@ -1,0 +1,4 @@
+<% content_for :title, "Check the barcode" %>
+<h1 class="mb-6 text-2xl font-bold tracking-tight">Check the barcode</h1>
+<%= render "shared/barcode_form", value: params[:barcode],
+      error: "That number isn’t a complete barcode. Include every digit, even the small ones at each end." %>

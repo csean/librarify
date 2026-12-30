@@ -1,0 +1,41 @@
+{
+  "numFound": 1,
+  "docs": [
+    {
+      "author_name": [
+        "Jane Austen"
+      ],
+      "cover_i": 14348537,
+      "key": "/works/OL66554W",
+      "title": "Pride and Prejudice",
+      "editions": {
+        "numFound": 2,
+        "start": 0,
+        "numFoundExact": true,
+        "docs": [
+          {
+            "key": "/books/OL3700132M",
+            "title": "Pride and Prejudice",
+            "cover_i": 15261362,
+            "language": [
+              "eng"
+            ],
+            "publisher": [
+              "Penguin Books"
+            ],
+            "format": [
+              "Paperback"
+            ],
+            "publish_date": [
+              "2003"
+            ],
+            "isbn": [
+              "9780141439518",
+              "0141439513"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
